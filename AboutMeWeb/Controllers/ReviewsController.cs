@@ -1,6 +1,7 @@
 using AboutMeWeb.Data;
 using AboutMeWeb.Models;
 using AboutMeWeb.Services;
+using AboutMeWeb.ViewModels;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;

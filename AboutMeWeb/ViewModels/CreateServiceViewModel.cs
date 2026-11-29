@@ -2,7 +2,7 @@
 using AboutMeWeb.Enums;
 using System.ComponentModel.DataAnnotations;
 
-namespace AboutMeWeb.Models
+namespace AboutMeWeb.ViewModels
 {
     public class CreateServiceViewModel
     {

@@ -1,4 +1,4 @@
-using AboutMeWeb.Models;
+using AboutMeWeb.ViewModels;
 using Microsoft.AspNetCore.Mvc;
 using System.Diagnostics;
 

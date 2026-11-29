@@ -1,6 +1,6 @@
 ﻿using AboutMeWeb.Enums;
 
-namespace AboutMeWeb.Models
+namespace AboutMeWeb.ViewModels
 {
     public class ServiceCatalogItemViewModel
     {
