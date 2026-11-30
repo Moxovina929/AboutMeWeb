@@ -9,6 +9,10 @@ namespace AboutMeWeb.Data.Configurations
         public void Configure(EntityTypeBuilder<Service> builder)
         {
             builder
+                .Property(s => s.CreatedOn)
+                .HasDefaultValueSql("GETDATE()");
+
+            builder
                 .HasOne(s => s.User)
                 .WithMany(u => u.Orders)
                 .HasForeignKey(s => s.UserId)

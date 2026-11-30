@@ -1,0 +1,34 @@
+@model AdminDashboardViewModel
+
+@{
+    ViewData["Title"] = "Admin panel";
+}
+
+<div class="container py-4">
+    <h1 class="display-5 fw-bold">Admin panel</h1>
+
+    <partial name="_AdminNav" />
+
+    <div class="row row-cols-1 row-cols-md-3 g-3">
+        <div class="col">
+            <div class="review-card h-100">
+                <div class="small">All orders</div>
+                <div class="display-6 text-white">@Model.OrdersCount</div>
+            </div>
+        </div>
+        <div class="col">
+            <div class="review-card h-100">
+                <div class="small">Pending</div>
+                <div class="display-6 text-white">@Model.PendingOrdersCount</div>
+                <div>In progress: @Model.InProgressOrdersCount</div>
+            </div>
+        </div>
+        <div class="col">
+            <div class="review-card h-100">
+                <div class="small">Reviews</div>
+                <div class="display-6 text-white">@Model.ReviewsCount</div>
+                <div>Average rating: @Model.AverageRating.ToString("0.0") ★</div>
+            </div>
+        </div>
+    </div>
+</div>

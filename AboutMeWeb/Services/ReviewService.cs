@@ -27,6 +27,19 @@ namespace AboutMeWeb.Services
                 .AsNoTracking()
                 .FirstOrDefaultAsync(r => r.Id == id && r.Service.UserId == userId);
         }
+        public async Task<int> GetCountAsync()
+        {
+            return await _context.Reviews.CountAsync();
+        }
+        public async Task<double> GetAverageRatingAsync()
+        {
+            if (!await _context.Reviews.AnyAsync())
+            {
+                return 0;
+            }
+
+            return await _context.Reviews.AverageAsync(r => r.Rating);
+        }
         public async Task CreateAsync(Review review)
         {
             _context.Reviews.Add(review);

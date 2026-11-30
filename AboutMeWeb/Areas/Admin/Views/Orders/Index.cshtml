@@ -1,0 +1,66 @@
+@model List<Service>
+
+@{
+    ViewData["Title"] = "Manage orders";
+}
+
+<div class="container py-4">
+    <h1 class="display-5 fw-bold">Manage orders</h1>
+
+    <partial name="_AdminNav" />
+
+    @if (Model.Count == 0)
+    {
+        <p class="text-white">There are no orders yet.</p>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-dark table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Service</th>
+                        <th>Customer</th>
+                        <th>Tier</th>
+                        <th>Price</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var order in Model)
+                    {
+                        var statuses = new SelectList(Html.GetEnumSelectList<OrderStatus>(), "Value", "Text", ((int)order.Status).ToString());
+
+                        <tr>
+                            <td>@order.Id</td>
+                            <td>
+                                @order.Title
+                                <div class="small text-secondary">@order.Description</div>
+                            </td>
+                            <td>@(order.User?.UserName ?? "Guest")</td>
+                            <td>@order.Tier</td>
+                            <td>@order.Price $</td>
+                            <td>@order.CreatedOn.ToString("dd.MM.yyyy")</td>
+                            <td>
+                                <form asp-action="ChangeStatus" method="post" class="d-flex gap-1">
+                                    <input type="hidden" name="id" value="@order.Id" />
+                                    <select name="status" class="form-select form-select-sm" asp-items="statuses"></select>
+                                    <button type="submit" class="btn btn-sm btn-light">Save</button>
+                                </form>
+                            </td>
+                            <td>
+                                <form asp-action="Delete" method="post" onsubmit="return confirm('Delete this order? Its review will be deleted too.');">
+                                    <input type="hidden" name="id" value="@order.Id" />
+                                    <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

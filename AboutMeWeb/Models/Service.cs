@@ -32,6 +32,10 @@ namespace AboutMeWeb.Models
 
         public ServiceTier Tier { get; set; }
 
+        public OrderStatus Status { get; set; } = OrderStatus.Pending;
+
+        public DateTime CreatedOn { get; set; } = DateTime.Now;
+
         public string? UserId { get; set; }
 
         public ApplicationUser? User { get; set; }

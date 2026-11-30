@@ -1,4 +1,5 @@
 ﻿using AboutMeWeb.Data;
+using AboutMeWeb.Enums;
 using AboutMeWeb.Models;
 using Microsoft.EntityFrameworkCore;
 
@@ -36,11 +37,47 @@ namespace AboutMeWeb.Services
                 .AsNoTracking()
                 .FirstOrDefaultAsync(s => s.Id == id && s.UserId == userId);
         }
+        public async Task<int> GetCountAsync()
+        {
+            return await _context.Services.CountAsync();
+        }
+        public async Task<int> GetCountByStatusAsync(OrderStatus status)
+        {
+            return await _context.Services.CountAsync(s => s.Status == status);
+        }
         public async Task CreateAsync(Service service)
         {
             _context.Services.Add(service);
 
             await _context.SaveChangesAsync();
+        }
+        public async Task<bool> ChangeStatusAsync(int id, OrderStatus status)
+        {
+            var service = await _context.Services.FindAsync(id);
+
+            if (service == null)
+            {
+                return false;
+            }
+
+            service.Status = status;
+            await _context.SaveChangesAsync();
+
+            return true;
+        }
+        public async Task<bool> DeleteAsync(int id)
+        {
+            var service = await _context.Services.FindAsync(id);
+
+            if (service == null)
+            {
+                return false;
+            }
+
+            _context.Services.Remove(service);
+            await _context.SaveChangesAsync();
+
+            return true;
         }
     }
 }

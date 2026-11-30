@@ -17,7 +17,7 @@
     {
         <div class="review-card mb-3">
             <div class="d-flex justify-content-between flex-wrap">
-                <h2 class="h5 mb-1">@order.Title</h2>
+                <h2 class="h5 mb-1">@order.Title <partial name="_StatusBadge" model="order.Status" /></h2>
                 <span>@order.Tier - @order.Price $</span>
             </div>
             <p class="small">@order.Description</p>

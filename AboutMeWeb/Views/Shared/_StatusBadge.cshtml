@@ -1,0 +1,17 @@
+@using AboutMeWeb.Enums
+@model OrderStatus
+
+@{
+    var badgeClass = Model switch
+    {
+        OrderStatus.Pending => "bg-secondary",
+        OrderStatus.InProgress => "bg-warning text-dark",
+        OrderStatus.Completed => "bg-success",
+        OrderStatus.Cancelled => "bg-danger",
+        _ => "bg-secondary"
+    };
+
+    var text = Model == OrderStatus.InProgress ? "In progress" : Model.ToString();
+}
+
+<span class="badge @badgeClass">@text</span>

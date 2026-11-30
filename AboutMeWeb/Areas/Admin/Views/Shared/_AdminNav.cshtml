@@ -1,0 +1,15 @@
+@{
+    var current = ViewContext.RouteData.Values["controller"]?.ToString();
+}
+
+<ul class="nav nav-pills mb-4">
+    <li class="nav-item">
+        <a class="nav-link @(current == "Home" ? "active" : "")" asp-area="Admin" asp-controller="Home" asp-action="Index">Dashboard</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link @(current == "Orders" ? "active" : "")" asp-area="Admin" asp-controller="Orders" asp-action="Index">Orders</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link @(current == "Reviews" ? "active" : "")" asp-area="Admin" asp-controller="Reviews" asp-action="Index">Reviews</a>
+    </li>
+</ul>
