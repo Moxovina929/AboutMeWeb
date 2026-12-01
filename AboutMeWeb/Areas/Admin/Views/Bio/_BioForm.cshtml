@@ -1,0 +1,32 @@
+@model BioEntryFormViewModel
+
+<input type="hidden" asp-for="Id" />
+<div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+<div class="row">
+    <div class="col-md-4 mb-3">
+        <label asp-for="Year" class="form-label"></label>
+        <input asp-for="Year" class="form-control" />
+        <span asp-validation-for="Year" class="text-danger"></span>
+    </div>
+    <div class="col-md-8 mb-3">
+        <label asp-for="Title" class="form-label"></label>
+        <input asp-for="Title" class="form-control" />
+        <span asp-validation-for="Title" class="text-danger"></span>
+    </div>
+</div>
+
+<div class="mb-3">
+    <label asp-for="Text" class="form-label"></label>
+    <textarea asp-for="Text" class="form-control" rows="4"></textarea>
+    <span asp-validation-for="Text" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="Image" class="form-label"></label>
+    <select asp-for="Image" asp-items="new SelectList(Model.AvailableImages)" class="form-select">
+        <option value="">-- choose an image --</option>
+    </select>
+    <span asp-validation-for="Image" class="text-danger"></span>
+    <div class="form-text text-light">Images are taken from the wwwroot/img folder.</div>
+</div>

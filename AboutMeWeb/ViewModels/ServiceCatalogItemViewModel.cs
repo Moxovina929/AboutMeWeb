@@ -13,5 +13,7 @@ namespace AboutMeWeb.ViewModels
         public decimal BasePrice { get; set; }
 
         public string Icon { get; set; } = string.Empty;
+
+        public string Image { get; set; } = string.Empty;
     }
 }

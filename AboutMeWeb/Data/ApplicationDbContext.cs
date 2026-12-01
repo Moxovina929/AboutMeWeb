@@ -17,6 +17,10 @@ namespace AboutMeWeb.Data
 
         public DbSet<Review> Reviews => Set<Review>();
 
+        public DbSet<CatalogItem> CatalogItems => Set<CatalogItem>();
+
+        public DbSet<BioEntry> BioEntries => Set<BioEntry>();
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);

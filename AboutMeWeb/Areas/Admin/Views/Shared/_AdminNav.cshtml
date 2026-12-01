@@ -12,4 +12,10 @@
     <li class="nav-item">
         <a class="nav-link @(current == "Reviews" ? "active" : "")" asp-area="Admin" asp-controller="Reviews" asp-action="Index">Reviews</a>
     </li>
+    <li class="nav-item">
+        <a class="nav-link @(current == "Catalog" ? "active" : "")" asp-area="Admin" asp-controller="Catalog" asp-action="Index">Catalog</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link @(current == "Bio" ? "active" : "")" asp-area="Admin" asp-controller="Bio" asp-action="Index">Biography</a>
+    </li>
 </ul>

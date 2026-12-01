@@ -1,27 +1,9 @@
 ﻿using AboutMeWeb.Enums;
-using System.ComponentModel.DataAnnotations;
-using System.Reflection;
 
 namespace AboutMeWeb.Services
 {
     public static class ServicePricing
     {
-        public static decimal GetBasePrice(ServiceType serviceType)
-        {
-            return serviceType switch
-            {
-                ServiceType.GmodServer => 100m,
-                ServiceType.MinecraftServer => 80m,
-                ServiceType.Website => 150m,
-                ServiceType.AiAgentIntegration => 120m,
-                ServiceType.CustomApplication => 200m,
-
-                _ => throw new ArgumentOutOfRangeException(
-                    nameof(serviceType),
-                    "Unknown service type.")
-            };
-        }
-
         public static decimal GetMultiplier(ServiceTier tier)
         {
             return tier switch
@@ -36,21 +18,9 @@ namespace AboutMeWeb.Services
             };
         }
 
-        public static decimal CalculatePrice(ServiceType serviceType, ServiceTier tier)
+        public static decimal CalculatePrice(decimal basePrice, ServiceTier tier)
         {
-            return Math.Round(GetBasePrice(serviceType) * GetMultiplier(tier), 2);
-        }
-
-        public static string GetTitle(ServiceType serviceType)
-        {
-            var member = typeof(ServiceType)
-                .GetMember(serviceType.ToString())
-                .FirstOrDefault();
-
-            return member?
-                .GetCustomAttribute<DisplayAttribute>()?
-                .GetName()
-                ?? serviceType.ToString();
+            return Math.Round(basePrice * GetMultiplier(tier), 2);
         }
     }
 }

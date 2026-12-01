@@ -87,6 +87,174 @@ namespace AboutMeWeb.Migrations
                     b.ToTable("AspNetUsers", (string)null);
                 });
 
+            modelBuilder.Entity("AboutMeWeb.Models.BioEntry", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Image")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("Text")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(60)
+                        .HasColumnType("nvarchar(60)");
+
+                    b.Property<int>("Year")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("BioEntries");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Image = "gmod.png",
+                            Text = "I started playing Garry's Mod and became interested in how to create your own server. I wanted to understand the mechanics and create my own content.",
+                            Title = "First steps",
+                            Year = 2018
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Image = "minecraft.png",
+                            Text = "I set up my first Minecraft server for friends, learned how to install plugins and mods and hosting services.",
+                            Title = "Minecraft servers",
+                            Year = 2021
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Image = "software.png",
+                            Text = "I started learning C# and object-oriented programming. My first console applications and small games.",
+                            Title = "Programming",
+                            Year = 2024
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Image = "ai.png",
+                            Text = "I helped my friends to make AI-powered applications.",
+                            Title = "AI Integration",
+                            Year = 2025
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Image = "website.png",
+                            Text = "Now I am learning ASP.NET Core. This website is my course project.",
+                            Title = "Web development",
+                            Year = 2026
+                        });
+                });
+
+            modelBuilder.Entity("AboutMeWeb.Models.CatalogItem", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<decimal>("BasePrice")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasMaxLength(300)
+                        .HasColumnType("nvarchar(300)");
+
+                    b.Property<string>("Icon")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("nvarchar(10)");
+
+                    b.Property<string>("Image")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<int>("ServiceType")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(80)
+                        .HasColumnType("nvarchar(80)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ServiceType")
+                        .IsUnique();
+
+                    b.ToTable("CatalogItems");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            BasePrice = 100m,
+                            Description = "Garry's Mod server setup, configuration and custom gamemode development.",
+                            Icon = "🎮",
+                            Image = "gmod.png",
+                            ServiceType = 0,
+                            Title = "GMod server creation"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            BasePrice = 80m,
+                            Description = "Minecraft server setup, plugins, mods and configuration.",
+                            Icon = "🧱",
+                            Image = "minecraft.png",
+                            ServiceType = 1,
+                            Title = "Minecraft server creation"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            BasePrice = 150m,
+                            Description = "Responsive websites with custom design and functionality.",
+                            Icon = "🌐",
+                            Image = "website.png",
+                            ServiceType = 2,
+                            Title = "Website creation"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            BasePrice = 120m,
+                            Description = "AI agent integration into applications and existing workflows.",
+                            Icon = "🤖",
+                            Image = "ai.png",
+                            ServiceType = 3,
+                            Title = "AI agent integration"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            BasePrice = 200m,
+                            Description = "Custom application development tailored to your requirements.",
+                            Icon = "💻",
+                            Image = "software.png",
+                            ServiceType = 4,
+                            Title = "Custom application development"
+                        });
+                });
+
             modelBuilder.Entity("AboutMeWeb.Models.Review", b =>
                 {
                     b.Property<int>("Id")

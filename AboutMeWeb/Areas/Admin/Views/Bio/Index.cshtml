@@ -1,0 +1,38 @@
+@model List<BioEntry>
+
+@{
+    ViewData["Title"] = "Manage biography";
+}
+
+<div class="container py-4">
+    <h1 class="display-5 fw-bold">Manage biography</h1>
+
+    <partial name="_AdminNav" />
+
+    <a asp-action="Create" class="btn btn-light fw-bold mb-3">Add entry</a>
+
+    @if (Model.Count == 0)
+    {
+        <p class="text-white">The biography is empty.</p>
+    }
+
+    @foreach (var entry in Model)
+    {
+        <div class="review-card mb-3 d-flex gap-3 align-items-start">
+            <img src="~/img/@entry.Image" alt="@entry.Title" class="admin-thumb" />
+            <div class="flex-grow-1">
+                <span class="bio-year">@entry.Year</span>
+                <h2 class="h5">@entry.Title</h2>
+                <p class="mb-2">@entry.Text</p>
+
+                <div class="d-flex gap-2">
+                    <a asp-action="Edit" asp-route-id="@entry.Id" class="btn btn-sm btn-light">Edit</a>
+                    <form asp-action="Delete" method="post" onsubmit="return confirm('Delete this entry?');">
+                        <input type="hidden" name="id" value="@entry.Id" />
+                        <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    }
+</div>

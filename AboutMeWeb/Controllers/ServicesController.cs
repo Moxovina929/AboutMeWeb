@@ -12,10 +12,15 @@ namespace AboutMeWeb.Controllers
     public class ServicesController : Controller
     {
         private readonly IServiceCatalogService _serviceCatalogService;
+        private readonly ICatalogItemService _catalogItemService;
         private readonly UserManager<ApplicationUser> _userManager;
-        public ServicesController(IServiceCatalogService serviceCatalogService, UserManager<ApplicationUser> userManager)
+        public ServicesController(
+            IServiceCatalogService serviceCatalogService,
+            ICatalogItemService catalogItemService,
+            UserManager<ApplicationUser> userManager)
         {
             _serviceCatalogService = serviceCatalogService;
+            _catalogItemService = catalogItemService;
             _userManager = userManager;
         }
 
@@ -28,14 +33,18 @@ namespace AboutMeWeb.Controllers
 
         [HttpGet]
         [Authorize]
-        public IActionResult Create(ServiceType? serviceType)
+        public async Task<IActionResult> Create(ServiceType? serviceType)
         {
-            var model = new CreateServiceViewModel();
+            var model = new CreateServiceViewModel
+            {
+                Services = await GetCatalogAsync()
+            };
 
-            if (serviceType.HasValue && Enum.IsDefined(typeof(ServiceType), serviceType.Value))
+            if (serviceType.HasValue && model.Services.Any(s => s.ServiceType == serviceType.Value))
             {
                 model.ServiceType = serviceType.Value;
             }
+
             return View(model);
         }
 
@@ -44,7 +53,9 @@ namespace AboutMeWeb.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(CreateServiceViewModel model)
         {
-            if (!Enum.IsDefined(typeof(ServiceType), model.ServiceType))
+            var catalogItem = await _catalogItemService.GetByTypeAsync(model.ServiceType);
+
+            if (catalogItem == null)
             {
                 ModelState.AddModelError(nameof(model.ServiceType), "Choose a valid service type.");
             }
@@ -54,8 +65,9 @@ namespace AboutMeWeb.Controllers
                 ModelState.AddModelError(nameof(model.Tier), "Choose a valid tier.");
             }
 
-            if (!ModelState.IsValid)
+            if (!ModelState.IsValid || catalogItem == null)
             {
+                model.Services = await GetCatalogAsync();
                 return View(model);
             }
 
@@ -64,10 +76,10 @@ namespace AboutMeWeb.Controllers
                 ServiceType = model.ServiceType,
                 Tier = model.Tier,
 
-                Title = ServicePricing.GetTitle(model.ServiceType),
+                Title = catalogItem.Title,
                 Description = model.Description,
 
-                Price = ServicePricing.CalculatePrice(model.ServiceType, model.Tier),
+                Price = ServicePricing.CalculatePrice(catalogItem.BasePrice, model.Tier),
 
                 UserId = _userManager.GetUserId(User)
             };
@@ -82,46 +94,34 @@ namespace AboutMeWeb.Controllers
             {
                 ModelState.AddModelError(string.Empty, $"Unable to create service: {ex.Message}");
 
+                model.Services = await GetCatalogAsync();
                 return View(model);
             }
         }
+
         [HttpGet]
-        public IActionResult Catalog()
+        public async Task<IActionResult> Catalog()
         {
-            var descriptions = new Dictionary<ServiceType, string>
-            {
-                [ServiceType.GmodServer] = "Garry's Mod server setup, configuration and custom gamemode development.",
-
-                [ServiceType.MinecraftServer] = "Minecraft server setup, plugins, mods and configuration.",
-
-                [ServiceType.Website] = "Responsive websites with custom design and functionality.",
-
-                [ServiceType.AiAgentIntegration] = "AI agent integration into applications and existing workflows.",
-
-                [ServiceType.CustomApplication] = "Custom application development tailored to your requirements."
-            };
-
-            var icons = new Dictionary<ServiceType, string>
-            {
-                [ServiceType.GmodServer] = "🎮",
-                [ServiceType.MinecraftServer] = "🧱",
-                [ServiceType.Website] = "🌐",
-                [ServiceType.AiAgentIntegration] = "🤖",
-                [ServiceType.CustomApplication] = "💻"
-            };
-
-            var catalog = Enum.GetValues<ServiceType>()
-                .Select(type => new ServiceCatalogItemViewModel
-                {
-                    ServiceType = type,
-                    Title = ServicePricing.GetTitle(type),
-                    Description = descriptions[type],
-                    BasePrice = ServicePricing.GetBasePrice(type),
-                    Icon = icons[type]
-                })
-                .ToList();
+            var catalog = await GetCatalogAsync();
 
             return View(catalog);
+        }
+
+        private async Task<List<ServiceCatalogItemViewModel>> GetCatalogAsync()
+        {
+            var items = await _catalogItemService.GetAllAsync();
+
+            return items
+                .Select(c => new ServiceCatalogItemViewModel
+                {
+                    ServiceType = c.ServiceType,
+                    Title = c.Title,
+                    Description = c.Description,
+                    BasePrice = c.BasePrice,
+                    Icon = c.Icon,
+                    Image = c.Image
+                })
+                .ToList();
         }
     }
 }

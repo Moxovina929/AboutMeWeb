@@ -1,5 +1,6 @@
 ﻿using AboutMeWeb.Common;
 using AboutMeWeb.Enums;
+using Microsoft.AspNetCore.Mvc.ModelBinding;
 using System.ComponentModel.DataAnnotations;
 
 namespace AboutMeWeb.ViewModels
@@ -18,5 +19,8 @@ namespace AboutMeWeb.ViewModels
         [StringLength(ValidationConstants.ServiceDescriptionMaxLength, MinimumLength = ValidationConstants.ServiceDescriptionMinLength)]
         [Display(Name = "Description")]
         public string Description { get; set; } = string.Empty;
+
+        [BindNever]
+        public List<ServiceCatalogItemViewModel> Services { get; set; } = new();
     }
 }

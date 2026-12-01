@@ -1,0 +1,63 @@
+@model CatalogItemFormViewModel
+
+@{
+    ViewData["Title"] = "Edit catalog item";
+}
+
+<div class="container py-4">
+    <h1 class="display-5 fw-bold">Edit catalog item</h1>
+
+    <partial name="_AdminNav" />
+
+    <div class="row">
+        <div class="col-lg-7">
+            <p class="text-white">Service type: <strong>@Model.ServiceType</strong></p>
+
+            <form asp-action="Edit" method="post">
+                <input type="hidden" asp-for="Id" />
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <div class="mb-3">
+                    <label asp-for="Title" class="form-label"></label>
+                    <input asp-for="Title" class="form-control" />
+                    <span asp-validation-for="Title" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Description" class="form-label"></label>
+                    <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+                    <span asp-validation-for="Description" class="text-danger"></span>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="BasePrice" class="form-label"></label>
+                        <input asp-for="BasePrice" class="form-control" />
+                        <span asp-validation-for="BasePrice" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Icon" class="form-label"></label>
+                        <input asp-for="Icon" class="form-control" />
+                        <span asp-validation-for="Icon" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Image" class="form-label"></label>
+                    <select asp-for="Image" asp-items="new SelectList(Model.AvailableImages)" class="form-select">
+                        <option value="">-- choose an image --</option>
+                    </select>
+                    <span asp-validation-for="Image" class="text-danger"></span>
+                    <div class="form-text text-light">Images are taken from the wwwroot/img folder.</div>
+                </div>
+
+                <button type="submit" class="btn btn-light fw-bold">Save</button>
+                <a asp-action="Index" class="btn btn-outline-light ms-2">Cancel</a>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

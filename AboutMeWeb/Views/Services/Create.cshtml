@@ -4,11 +4,15 @@
 @using System.Globalization
 
 @{
-    ViewData["Title"] = "Order: " + ServicePricing.GetTitle(Model.ServiceType);
+    var selected = Model.Services.FirstOrDefault(s => s.ServiceType == Model.ServiceType);
+    var selectedTitle = selected?.Title ?? "Order a service";
+    var selectedPrice = selected == null ? 0 : ServicePricing.CalculatePrice(selected.BasePrice, Model.Tier);
+
+    ViewData["Title"] = "Order: " + selectedTitle;
 }
 
 <div class="container mt-4">
-    <h1 id="orderTitle" class="text-white">@ServicePricing.GetTitle(Model.ServiceType)</h1>
+    <h1 id="orderTitle" class="text-white">@selectedTitle</h1>
 
     <form asp-action="Create" method="post">
         <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
@@ -16,12 +20,12 @@
         <div class="mb-3">
             <label asp-for="ServiceType" class="form-label text-white"></label>
             <select asp-for="ServiceType" class="form-select">
-                @foreach (ServiceType type in Enum.GetValues(typeof(ServiceType)))
+                @foreach (var item in Model.Services)
                 {
-                    <option value="@((int)type)"
-                            data-base-price="@ServicePricing.GetBasePrice(type).ToString(CultureInfo.InvariantCulture)"
-                            selected="@(Model.ServiceType == type)">
-                        @ServicePricing.GetTitle(type)
+                    <option value="@((int)item.ServiceType)"
+                            data-base-price="@item.BasePrice.ToString(CultureInfo.InvariantCulture)"
+                            selected="@(Model.ServiceType == item.ServiceType)">
+                        @item.Title
                     </option>
                 }
             </select>
@@ -74,11 +78,7 @@
 
             <div class="form-control bg-light" aria-live="polite">
                 <strong id="calculatedPrice">
-                    @ServicePricing.CalculatePrice(
-                        Model.ServiceType,
-                        Model.Tier).ToString(
-                            "C",
-                            CultureInfo.GetCultureInfo("en-US"))
+                    @selectedPrice.ToString("C", CultureInfo.GetCultureInfo("en-US"))
                 </strong>
             </div>
 

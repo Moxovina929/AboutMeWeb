@@ -1,0 +1,26 @@
+@model BioEntryFormViewModel
+
+@{
+    ViewData["Title"] = "Edit biography entry";
+}
+
+<div class="container py-4">
+    <h1 class="display-5 fw-bold">Edit biography entry</h1>
+
+    <partial name="_AdminNav" />
+
+    <div class="row">
+        <div class="col-lg-7">
+            <form asp-action="Edit" method="post">
+                <partial name="_BioForm" model="Model" />
+
+                <button type="submit" class="btn btn-light fw-bold">Save</button>
+                <a asp-action="Index" class="btn btn-outline-light ms-2">Cancel</a>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
