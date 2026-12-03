@@ -39,7 +39,11 @@ var app = builder.Build();
 
 using (var scope = app.Services.CreateScope())
 {
+    var context = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+    await context.Database.MigrateAsync();
+
     await IdentitySeeder.SeedAsync(scope.ServiceProvider, app.Configuration);
+    await DemoDataSeeder.SeedAsync(scope.ServiceProvider, app.Configuration);
 }
 
 // Configure the HTTP request pipeline.
