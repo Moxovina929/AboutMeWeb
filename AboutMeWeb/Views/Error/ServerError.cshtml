@@ -1,0 +1,20 @@
+@model ErrorViewModel
+
+@{
+    ViewData["Title"] = "Something went wrong";
+}
+
+<div class="error-page text-center text-white py-5">
+    <div class="error-code">@Model.StatusCode</div>
+    <h1 class="h2 fw-bold">Something went wrong</h1>
+    <p class="text-white">We could not process your request. Please try again later.</p>
+
+    @if (Model.ShowRequestId)
+    {
+        <p class="small text-white-50">Request ID: @Model.RequestId</p>
+    }
+
+    <div class="mt-4">
+        <a asp-area="" asp-controller="Home" asp-action="Index" class="btn btn-light fw-bold">Go to Home</a>
+    </div>
+</div>

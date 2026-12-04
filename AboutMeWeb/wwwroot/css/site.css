@@ -252,3 +252,10 @@ main .text-danger {
     object-fit: cover;
     border-radius: 4px;
 }
+
+.error-code {
+    font-size: 7rem;
+    font-weight: 800;
+    line-height: 1;
+    color: #ffe082;
+}

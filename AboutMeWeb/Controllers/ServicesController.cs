@@ -14,14 +14,17 @@ namespace AboutMeWeb.Controllers
         private readonly IServiceCatalogService _serviceCatalogService;
         private readonly ICatalogItemService _catalogItemService;
         private readonly UserManager<ApplicationUser> _userManager;
+        private readonly ILogger<ServicesController> _logger;
         public ServicesController(
             IServiceCatalogService serviceCatalogService,
             ICatalogItemService catalogItemService,
-            UserManager<ApplicationUser> userManager)
+            UserManager<ApplicationUser> userManager,
+            ILogger<ServicesController> logger)
         {
             _serviceCatalogService = serviceCatalogService;
             _catalogItemService = catalogItemService;
             _userManager = userManager;
+            _logger = logger;
         }
 
         public async Task<IActionResult> Index()
@@ -92,7 +95,8 @@ namespace AboutMeWeb.Controllers
             }
             catch (Exception ex)
             {
-                ModelState.AddModelError(string.Empty, $"Unable to create service: {ex.Message}");
+                _logger.LogError(ex, "Order for {ServiceType} could not be saved", model.ServiceType);
+                ModelState.AddModelError(string.Empty, "Your order could not be saved. Please try again later.");
 
                 model.Services = await GetCatalogAsync();
                 return View(model);

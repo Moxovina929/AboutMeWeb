@@ -1,0 +1,16 @@
+@model ErrorViewModel
+
+@{
+    ViewData["Title"] = "Page not found";
+}
+
+<div class="error-page text-center text-white py-5">
+    <div class="error-code">404</div>
+    <h1 class="h2 fw-bold">Page not found</h1>
+    <p class="text-white">The page you are looking for does not exist or was moved.</p>
+
+    <div class="d-flex justify-content-center gap-2 mt-4">
+        <a asp-area="" asp-controller="Home" asp-action="Index" class="btn btn-light fw-bold">Go to Home</a>
+        <a asp-area="" asp-controller="Services" asp-action="Catalog" class="btn btn-outline-light">Open Catalog</a>
+    </div>
+</div>
