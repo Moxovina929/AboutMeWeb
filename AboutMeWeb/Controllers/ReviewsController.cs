@@ -5,6 +5,8 @@ using AboutMeWeb.ViewModels;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Options;
+using AboutMeWeb.Common;
 
 namespace AboutMeWeb.Controllers
 {
@@ -14,23 +16,36 @@ namespace AboutMeWeb.Controllers
         private readonly IReviewService _reviewService;
         private readonly IServiceCatalogService _serviceCatalogService;
         private readonly UserManager<ApplicationUser> _userManager;
+        private readonly PaginationSettings _pagination;
 
         public ReviewsController(
             IReviewService reviewService,
             IServiceCatalogService serviceCatalogService,
-            UserManager<ApplicationUser> userManager)
+            UserManager<ApplicationUser> userManager,
+            IOptions<PaginationSettings> pagination)
         {
+            _pagination = pagination.Value;
             _reviewService = reviewService;
             _serviceCatalogService = serviceCatalogService;
             _userManager = userManager;
         }
 
         [AllowAnonymous]
-        public async Task<IActionResult> Index()
+        public async Task<IActionResult> Index(string? search, int? rating, int page = 1)
         {
-            var reviews = await _reviewService.GetAllAsync();
+            if (rating < ValidationConstants.ReviewRatingMinValue || rating > ValidationConstants.ReviewRatingMaxValue)
+            {
+                rating = null;
+            }
 
-            return View(reviews);
+            var model = new ReviewsIndexViewModel
+            {
+                Search = search,
+                Rating = rating,
+                Reviews = await _reviewService.GetPagedAsync(search, rating, page, _pagination.ReviewsPageSize)
+            };
+
+            return View(model);
         }
 
         public async Task<IActionResult> Mine()

@@ -1,3 +1,4 @@
+using AboutMeWeb.Common;
 using AboutMeWeb.Data;
 using AboutMeWeb.Models;
 using Microsoft.EntityFrameworkCore;
@@ -11,14 +12,32 @@ namespace AboutMeWeb.Services
         {
             _context = context;
         }
-        public async Task<List<Review>> GetAllAsync()
+        public async Task<PaginatedList<Review>> GetPagedAsync(string? search, int? rating, int page, int pageSize)
         {
-            return await _context.Reviews
+            var query = _context.Reviews
                 .Include(r => r.Service)
                 .ThenInclude(s => s.User)
                 .AsNoTracking()
-                .OrderByDescending(r => r.CreatedOn)
-                .ToListAsync();
+                .AsQueryable();
+
+            if (!string.IsNullOrWhiteSpace(search))
+            {
+                var text = search.Trim();
+
+                query = query.Where(r =>
+                    r.Comment.Contains(text) ||
+                    r.Service.Title.Contains(text) ||
+                    (r.Service.User != null && r.Service.User.UserName!.Contains(text)));
+            }
+
+            if (rating.HasValue)
+            {
+                query = query.Where(r => r.Rating == rating.Value);
+            }
+
+            query = query.OrderByDescending(r => r.CreatedOn).ThenByDescending(r => r.Id);
+
+            return await PaginatedList<Review>.CreateAsync(query, page, pageSize);
         }
         public async Task<Review?> GetUserReviewAsync(int id, string userId)
         {

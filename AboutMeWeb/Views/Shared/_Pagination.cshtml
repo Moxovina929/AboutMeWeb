@@ -1,0 +1,29 @@
+@model PagerViewModel
+
+@{
+    var routes = Model.RouteValues
+        .Where(r => !string.IsNullOrEmpty(r.Value))
+        .ToDictionary(r => r.Key, r => r.Value);
+}
+
+@if (Model.TotalPages > 1)
+{
+    <nav aria-label="Pages" class="mt-4">
+        <ul class="pagination justify-content-center">
+            <li class="page-item @(Model.PageIndex > 1 ? "" : "disabled")">
+                <a class="page-link" asp-all-route-data="routes" asp-route-page="@(Model.PageIndex - 1)">Previous</a>
+            </li>
+
+            @for (int i = 1; i <= Model.TotalPages; i++)
+            {
+                <li class="page-item @(i == Model.PageIndex ? "active" : "")">
+                    <a class="page-link" asp-all-route-data="routes" asp-route-page="@i">@i</a>
+                </li>
+            }
+
+            <li class="page-item @(Model.PageIndex < Model.TotalPages ? "" : "disabled")">
+                <a class="page-link" asp-all-route-data="routes" asp-route-page="@(Model.PageIndex + 1)">Next</a>
+            </li>
+        </ul>
+    </nav>
+}

@@ -1,23 +1,34 @@
+using AboutMeWeb.Common;
 using AboutMeWeb.Enums;
 using AboutMeWeb.Services;
+using AboutMeWeb.ViewModels;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Options;
 
 namespace AboutMeWeb.Areas.Admin.Controllers
 {
     public class OrdersController : AdminBaseController
     {
         private readonly IServiceCatalogService _serviceCatalogService;
+        private readonly PaginationSettings _pagination;
 
-        public OrdersController(IServiceCatalogService serviceCatalogService)
+        public OrdersController(IServiceCatalogService serviceCatalogService, IOptions<PaginationSettings> pagination)
         {
             _serviceCatalogService = serviceCatalogService;
+            _pagination = pagination.Value;
         }
 
-        public async Task<IActionResult> Index()
+        public async Task<IActionResult> Index(string? search, ServiceType? type, OrderStatus? status, int page = 1)
         {
-            var orders = await _serviceCatalogService.GetAllAsync();
+            var model = new OrdersIndexViewModel
+            {
+                Search = search,
+                Type = type,
+                Status = status,
+                Orders = await _serviceCatalogService.GetPagedAsync(search, type, status, page, _pagination.AdminPageSize)
+            };
 
-            return View(orders);
+            return View(model);
         }
 
         [HttpPost]

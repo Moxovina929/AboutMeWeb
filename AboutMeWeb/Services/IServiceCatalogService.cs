@@ -1,11 +1,12 @@
-﻿using AboutMeWeb.Enums;
+﻿using AboutMeWeb.Common;
+using AboutMeWeb.Enums;
 using AboutMeWeb.Models;
 
 namespace AboutMeWeb.Services
 {
     public interface IServiceCatalogService
     {
-        Task<List<Service>> GetAllAsync();
+        Task<PaginatedList<Service>> GetPagedAsync(string? search, ServiceType? type, OrderStatus? status, int page, int pageSize);
         Task<List<Service>> GetUserOrdersAsync(string userId);
         Task<Service?> GetUserOrderAsync(int id, string userId);
         Task<int> GetCountAsync();

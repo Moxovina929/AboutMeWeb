@@ -1,3 +1,4 @@
+using AboutMeWeb.Common;
 using AboutMeWeb.Data;
 using AboutMeWeb.Data.Seeding;
 using Microsoft.EntityFrameworkCore;
@@ -29,6 +30,7 @@ builder.Services.AddDefaultIdentity<ApplicationUser>(options =>
 .AddEntityFrameworkStores<ApplicationDbContext>();
 
 builder.Services.AddRazorPages();
+builder.Services.Configure<PaginationSettings>(builder.Configuration.GetSection("Pagination"));
 builder.Services.AddScoped<IServiceCatalogService, ServiceCatalogService>();
 builder.Services.AddScoped<IReviewService, ReviewService>();
 builder.Services.AddScoped<ICatalogItemService, CatalogItemService>();

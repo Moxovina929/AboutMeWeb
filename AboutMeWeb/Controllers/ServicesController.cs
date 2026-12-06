@@ -6,6 +6,8 @@ using AboutMeWeb.Enums;
 using AboutMeWeb.Data;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.Extensions.Options;
+using AboutMeWeb.Common;
 
 namespace AboutMeWeb.Controllers
 {
@@ -15,23 +17,32 @@ namespace AboutMeWeb.Controllers
         private readonly ICatalogItemService _catalogItemService;
         private readonly UserManager<ApplicationUser> _userManager;
         private readonly ILogger<ServicesController> _logger;
+        private readonly PaginationSettings _pagination;
         public ServicesController(
             IServiceCatalogService serviceCatalogService,
             ICatalogItemService catalogItemService,
             UserManager<ApplicationUser> userManager,
-            ILogger<ServicesController> logger)
+            ILogger<ServicesController> logger,
+            IOptions<PaginationSettings> pagination)
         {
+            _pagination = pagination.Value;
             _serviceCatalogService = serviceCatalogService;
             _catalogItemService = catalogItemService;
             _userManager = userManager;
             _logger = logger;
         }
 
-        public async Task<IActionResult> Index()
+        public async Task<IActionResult> Index(string? search, ServiceType? type, OrderStatus? status, int page = 1)
         {
-            var services = await _serviceCatalogService.GetAllAsync();
+            var model = new OrdersIndexViewModel
+            {
+                Search = search,
+                Type = type,
+                Status = status,
+                Orders = await _serviceCatalogService.GetPagedAsync(search, type, status, page, _pagination.OrdersPageSize)
+            };
 
-            return View(services);
+            return View(model);
         }
 
         [HttpGet]

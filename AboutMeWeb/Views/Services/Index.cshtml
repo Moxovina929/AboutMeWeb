@@ -1,4 +1,5 @@
-﻿@model IEnumerable<AboutMeWeb.Models.Service>
+﻿@using AboutMeWeb.Enums
+@model OrdersIndexViewModel
 
 @{
     ViewData["Title"] = "All Orders";
@@ -8,7 +9,34 @@
     <h1>@ViewData["Title"]</h1>
     <p class="text-white">Want to order something? Choose a service in the <a asp-action="Catalog">Catalog</a>.</p>
 
-    @foreach(var service in Model)
+    <form asp-action="Index" method="get" class="row g-2 mb-4">
+        <div class="col-md-5">
+            <input type="search" asp-for="Search" class="form-control" placeholder="Search by service, description or customer..." />
+        </div>
+        <div class="col-md-3">
+            <select asp-for="Type" class="form-select" asp-items="Html.GetEnumSelectList<ServiceType>()">
+                <option value="">All services</option>
+            </select>
+        </div>
+        <div class="col-md-2">
+            <select asp-for="Status" class="form-select" asp-items="Html.GetEnumSelectList<OrderStatus>()">
+                <option value="">All statuses</option>
+            </select>
+        </div>
+        <div class="col-md-2 d-flex gap-2">
+            <button type="submit" class="btn btn-light fw-bold w-100">Filter</button>
+            <a asp-action="Index" class="btn btn-outline-light">Reset</a>
+        </div>
+    </form>
+
+    <p class="text-white small">@Model.Orders.TotalCount order(s) found</p>
+
+    @if (Model.Orders.TotalCount == 0)
+    {
+        <p class="text-white">No orders match your search.</p>
+    }
+
+    @foreach(var service in Model.Orders.Items)
     {
         <div class="card mb-3">
             <div class="card-body">
@@ -17,7 +45,7 @@
                     <partial name="_StatusBadge" model="service.Status" />
                 </div>
 
-                <p class="card-text text-muted">Ordered by: <strong>@(service.User?.UserName ?? "Guest")</strong></p>
+                <p class="card-text text-muted">Ordered by: <strong>@(service.User?.UserName ?? "Guest")</strong> on @service.CreatedOn.ToString("dd.MM.yyyy")</p>
 
                 <p class="card-text">@service.Description</p>
 
@@ -32,4 +60,6 @@
             </div>
         </div>
     }
+
+    <partial name="_Pagination" model="Model.Pager" />
 </div>

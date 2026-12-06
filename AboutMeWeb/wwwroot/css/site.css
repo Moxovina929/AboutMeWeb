@@ -259,3 +259,21 @@ main .text-danger {
     line-height: 1;
     color: #ffe082;
 }
+
+main .pagination a.page-link {
+    color: #483D8B;
+}
+
+main .pagination .page-item.active a.page-link {
+    background-color: #483D8B;
+    border-color: #483D8B;
+    color: white;
+}
+
+main .pagination .page-item.disabled a.page-link {
+    color: #9a9a9a;
+}
+
+main nav {
+    background-color: transparent;
+}

@@ -1,22 +1,37 @@
+using AboutMeWeb.Common;
 using AboutMeWeb.Services;
+using AboutMeWeb.ViewModels;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Options;
 
 namespace AboutMeWeb.Areas.Admin.Controllers
 {
     public class ReviewsController : AdminBaseController
     {
         private readonly IReviewService _reviewService;
+        private readonly PaginationSettings _pagination;
 
-        public ReviewsController(IReviewService reviewService)
+        public ReviewsController(IReviewService reviewService, IOptions<PaginationSettings> pagination)
         {
             _reviewService = reviewService;
+            _pagination = pagination.Value;
         }
 
-        public async Task<IActionResult> Index()
+        public async Task<IActionResult> Index(string? search, int? rating, int page = 1)
         {
-            var reviews = await _reviewService.GetAllAsync();
+            if (rating < ValidationConstants.ReviewRatingMinValue || rating > ValidationConstants.ReviewRatingMaxValue)
+            {
+                rating = null;
+            }
 
-            return View(reviews);
+            var model = new ReviewsIndexViewModel
+            {
+                Search = search,
+                Rating = rating,
+                Reviews = await _reviewService.GetPagedAsync(search, rating, page, _pagination.AdminPageSize)
+            };
+
+            return View(model);
         }
 
         [HttpPost]

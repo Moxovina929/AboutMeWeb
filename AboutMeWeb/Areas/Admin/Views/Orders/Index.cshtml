@@ -1,4 +1,4 @@
-@model List<Service>
+@model OrdersIndexViewModel
 
 @{
     ViewData["Title"] = "Manage orders";
@@ -9,9 +9,29 @@
 
     <partial name="_AdminNav" />
 
-    @if (Model.Count == 0)
+    <form asp-action="Index" method="get" class="row g-2 mb-3">
+        <div class="col-md-5">
+            <input type="search" asp-for="Search" class="form-control" placeholder="Search by service, description or customer..." />
+        </div>
+        <div class="col-md-3">
+            <select asp-for="Type" class="form-select" asp-items="Html.GetEnumSelectList<ServiceType>()">
+                <option value="">All services</option>
+            </select>
+        </div>
+        <div class="col-md-2">
+            <select asp-for="Status" class="form-select" asp-items="Html.GetEnumSelectList<OrderStatus>()">
+                <option value="">All statuses</option>
+            </select>
+        </div>
+        <div class="col-md-2 d-flex gap-2">
+            <button type="submit" class="btn btn-light fw-bold w-100">Filter</button>
+            <a asp-action="Index" class="btn btn-outline-light">Reset</a>
+        </div>
+    </form>
+
+    @if (Model.Orders.TotalCount == 0)
     {
-        <p class="text-white">There are no orders yet.</p>
+        <p class="text-white">No orders found.</p>
     }
     else
     {
@@ -30,7 +50,7 @@
                     </tr>
                 </thead>
                 <tbody>
-                    @foreach (var order in Model)
+                    @foreach (var order in Model.Orders.Items)
                     {
                         var statuses = new SelectList(Html.GetEnumSelectList<OrderStatus>(), "Value", "Text", ((int)order.Status).ToString());
 
@@ -63,4 +83,6 @@
             </table>
         </div>
     }
+
+    <partial name="_Pagination" model="Model.Pager" />
 </div>

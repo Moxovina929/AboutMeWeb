@@ -1,10 +1,11 @@
+using AboutMeWeb.Common;
 using AboutMeWeb.Models;
 
 namespace AboutMeWeb.Services
 {
     public interface IReviewService
     {
-        Task<List<Review>> GetAllAsync();
+        Task<PaginatedList<Review>> GetPagedAsync(string? search, int? rating, int page, int pageSize);
         Task<Review?> GetUserReviewAsync(int id, string userId);
         Task<int> GetCountAsync();
         Task<double> GetAverageRatingAsync();
