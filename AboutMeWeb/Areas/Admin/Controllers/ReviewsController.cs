@@ -40,6 +40,8 @@ namespace AboutMeWeb.Areas.Admin.Controllers
         {
             await _reviewService.DeleteAsync(id);
 
+            TempData["SuccessMessage"] = "Review was deleted.";
+
             return RedirectToAction(nameof(Index));
         }
     }

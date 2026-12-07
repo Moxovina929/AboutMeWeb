@@ -39,6 +39,17 @@ namespace AboutMeWeb.Services
 
             return await PaginatedList<Review>.CreateAsync(query, page, pageSize);
         }
+        public async Task<List<Review>> GetLatestAsync(int count)
+        {
+            return await _context.Reviews
+                .Include(r => r.Service)
+                .ThenInclude(s => s.User)
+                .AsNoTracking()
+                .OrderByDescending(r => r.CreatedOn)
+                .ThenByDescending(r => r.Id)
+                .Take(count)
+                .ToListAsync();
+        }
         public async Task<Review?> GetUserReviewAsync(int id, string userId)
         {
             return await _context.Reviews

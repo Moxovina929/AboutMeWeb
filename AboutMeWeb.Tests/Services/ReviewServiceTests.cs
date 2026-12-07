@@ -40,6 +40,23 @@ namespace AboutMeWeb.Tests.Services
         }
 
         [Test]
+        public async Task GetLatestAsync_ReturnsNewestReviews()
+        {
+            var old = TestDb.AddReview(_context, TestDb.AddOrder(_context, null).Id, 4, "Old review text");
+            old.CreatedOn = DateTime.Now.AddDays(-10);
+            _context.SaveChanges();
+
+            TestDb.AddReview(_context, TestDb.AddOrder(_context, null).Id, 5, "Second review");
+            TestDb.AddReview(_context, TestDb.AddOrder(_context, null).Id, 3, "Third review");
+
+            var latest = await _service.GetLatestAsync(2);
+
+            Assert.That(latest, Has.Count.EqualTo(2));
+            Assert.That(latest.Select(r => r.Comment), Does.Not.Contain("Old review text"));
+            Assert.That(latest.First().Service, Is.Not.Null);
+        }
+
+        [Test]
         public async Task GetPagedAsync_FiltersByRating()
         {
             TestDb.AddReview(_context, TestDb.AddOrder(_context, null).Id, 5);

@@ -81,6 +81,8 @@ namespace AboutMeWeb.Areas.Admin.Controllers
                 Image = model.Image
             });
 
+            TempData["SuccessMessage"] = "Catalog item was updated.";
+
             return RedirectToAction(nameof(Index));
         }
     }

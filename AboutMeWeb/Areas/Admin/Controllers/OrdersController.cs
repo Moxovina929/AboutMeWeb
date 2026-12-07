@@ -47,6 +47,8 @@ namespace AboutMeWeb.Areas.Admin.Controllers
                 return NotFound();
             }
 
+            TempData["SuccessMessage"] = $"Order #{id} status was changed.";
+
             return RedirectToAction(nameof(Index));
         }
 
@@ -60,6 +62,8 @@ namespace AboutMeWeb.Areas.Admin.Controllers
             {
                 return NotFound();
             }
+
+            TempData["SuccessMessage"] = $"Order #{id} was deleted.";
 
             return RedirectToAction(nameof(Index));
         }

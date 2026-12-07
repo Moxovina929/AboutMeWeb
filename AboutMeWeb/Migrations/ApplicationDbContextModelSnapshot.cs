@@ -115,7 +115,10 @@ namespace AboutMeWeb.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("BioEntries");
+                    b.ToTable("BioEntries", t =>
+                        {
+                            t.HasCheckConstraint("CK_BioEntries_Year", "[Year] BETWEEN 2000 AND 2100");
+                        });
 
                     b.HasData(
                         new
@@ -200,7 +203,10 @@ namespace AboutMeWeb.Migrations
                     b.HasIndex("ServiceType")
                         .IsUnique();
 
-                    b.ToTable("CatalogItems");
+                    b.ToTable("CatalogItems", t =>
+                        {
+                            t.HasCheckConstraint("CK_CatalogItems_BasePrice", "[BasePrice] >= 1 AND [BasePrice] <= 5000");
+                        });
 
                     b.HasData(
                         new
@@ -282,7 +288,10 @@ namespace AboutMeWeb.Migrations
                     b.HasIndex("ServiceId")
                         .IsUnique();
 
-                    b.ToTable("Reviews");
+                    b.ToTable("Reviews", t =>
+                        {
+                            t.HasCheckConstraint("CK_Reviews_Rating", "[Rating] BETWEEN 1 AND 5");
+                        });
                 });
 
             modelBuilder.Entity("AboutMeWeb.Models.Service", b =>
@@ -328,7 +337,10 @@ namespace AboutMeWeb.Migrations
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("Services");
+                    b.ToTable("Services", t =>
+                        {
+                            t.HasCheckConstraint("CK_Services_Price", "[Price] >= 0 AND [Price] <= 10000");
+                        });
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>

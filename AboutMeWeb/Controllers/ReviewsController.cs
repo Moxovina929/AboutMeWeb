@@ -114,6 +114,8 @@ namespace AboutMeWeb.Controllers
 
             await _reviewService.CreateAsync(review);
 
+            TempData["SuccessMessage"] = "Thank you! Your review was added.";
+
             return RedirectToAction(nameof(Mine));
         }
 
@@ -160,6 +162,8 @@ namespace AboutMeWeb.Controllers
 
             await _reviewService.UpdateAsync(review.Id, model.Rating, model.Comment);
 
+            TempData["SuccessMessage"] = "Your review was updated.";
+
             return RedirectToAction(nameof(Mine));
         }
 
@@ -191,6 +195,8 @@ namespace AboutMeWeb.Controllers
             }
 
             await _reviewService.DeleteAsync(review.Id);
+
+            TempData["SuccessMessage"] = "Your review was deleted.";
 
             return RedirectToAction(nameof(Mine));
         }

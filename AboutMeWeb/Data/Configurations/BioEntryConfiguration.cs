@@ -1,3 +1,4 @@
+using AboutMeWeb.Common;
 using AboutMeWeb.Models;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
@@ -8,6 +9,10 @@ namespace AboutMeWeb.Data.Configurations
     {
         public void Configure(EntityTypeBuilder<BioEntry> builder)
         {
+            builder.ToTable(t => t.HasCheckConstraint(
+                "CK_BioEntries_Year",
+                $"[Year] BETWEEN {ValidationConstants.BioYearMinValue} AND {ValidationConstants.BioYearMaxValue}"));
+
             builder.HasData(
                 new BioEntry
                 {

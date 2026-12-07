@@ -57,6 +57,8 @@ namespace AboutMeWeb.Areas.Admin.Controllers
                 Image = model.Image
             });
 
+            TempData["SuccessMessage"] = "Biography entry was added.";
+
             return RedirectToAction(nameof(Index));
         }
 
@@ -112,6 +114,8 @@ namespace AboutMeWeb.Areas.Admin.Controllers
                 return NotFound();
             }
 
+            TempData["SuccessMessage"] = "Biography entry was updated.";
+
             return RedirectToAction(nameof(Index));
         }
 
@@ -125,6 +129,8 @@ namespace AboutMeWeb.Areas.Admin.Controllers
             {
                 return NotFound();
             }
+
+            TempData["SuccessMessage"] = "Biography entry was deleted.";
 
             return RedirectToAction(nameof(Index));
         }

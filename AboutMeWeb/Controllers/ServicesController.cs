@@ -102,6 +102,8 @@ namespace AboutMeWeb.Controllers
             {
                 await _serviceCatalogService.CreateAsync(service);
 
+                TempData["SuccessMessage"] = "Your order was created. You can leave a review now.";
+
                 return RedirectToAction("Create", "Reviews", new { serviceId = service.Id });
             }
             catch (Exception ex)

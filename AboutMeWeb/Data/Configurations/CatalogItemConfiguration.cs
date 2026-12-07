@@ -1,3 +1,4 @@
+using AboutMeWeb.Common;
 using AboutMeWeb.Enums;
 using AboutMeWeb.Models;
 using Microsoft.EntityFrameworkCore;
@@ -9,6 +10,10 @@ namespace AboutMeWeb.Data.Configurations
     {
         public void Configure(EntityTypeBuilder<CatalogItem> builder)
         {
+            builder.ToTable(t => t.HasCheckConstraint(
+                "CK_CatalogItems_BasePrice",
+                $"[BasePrice] >= {ValidationConstants.CatalogPriceMinValue} AND [BasePrice] <= {ValidationConstants.CatalogPriceMaxValue}"));
+
             builder
                 .HasIndex(c => c.ServiceType)
                 .IsUnique();

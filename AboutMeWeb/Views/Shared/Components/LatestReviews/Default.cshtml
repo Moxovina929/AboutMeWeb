@@ -1,0 +1,29 @@
+@model List<AboutMeWeb.Models.Review>
+
+@if (Model.Any())
+{
+    <div class="py-4">
+        <h2 class="h4 text-white text-center mb-3">Latest reviews</h2>
+
+        <div class="row row-cols-1 row-cols-md-3 g-3">
+            @foreach (var review in Model)
+            {
+                <div class="col">
+                    <div class="review-card h-100">
+                        <div class="d-flex justify-content-between">
+                            <strong class="text-white">@(review.Service.User?.UserName ?? "Guest")</strong>
+                            <small>@review.CreatedOn.ToString("dd.MM.yyyy")</small>
+                        </div>
+                        <div class="small mb-1">@review.Service.Title</div>
+                        <partial name="_Stars" model="review.Rating" />
+                        <p class="mt-2 mb-0">@review.Comment</p>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <div class="text-center mt-3">
+            <a asp-controller="Reviews" asp-action="Index" class="btn btn-outline-light">All reviews</a>
+        </div>
+    </div>
+}
