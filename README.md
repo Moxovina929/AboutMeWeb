@@ -200,5 +200,11 @@ dotnet test --collect:"XPlat Code Coverage"
 ### Reviews
 ![Reviews page](screenshots/reviews.png)
 
+### Admin dashboard
+![Admin dashboard](screenshots/admin.png)
+
+### Profile
+![Profile page](screenshots/profile.png)
+
 ## Author
 Michael / Moxovina - https://github.com/Moxovina929
